@@ -167,6 +167,15 @@ async function syncOrders() {
 window.addEventListener("online", syncOrders);
 
 // UI events
+document.getElementById("resetBtn").onclick = () => {
+  if (confirm("Reset daily data? This clears all orders (local only). Sheet & email records stay.")) {
+    orders = [];
+    localStorage.setItem("cement_orders", JSON.stringify(orders));
+    renderProducts();
+    showToast("Daily data reset");
+  }
+};
+
 document.getElementById("addEmpBtn").onclick = () => {
   document.getElementById("empModal").classList.add("open");
   document.getElementById("overlay").classList.add("open");

@@ -96,7 +96,8 @@ html, body {
   cursor: pointer;
 }
 .fab.primary { background: #2563eb; }
-.fab:not(.primary) { background: #10b981; }
+.fab.danger { background: #ef4444; }
+.fab:not(.primary):not(.danger) { background: #10b981; }
 .fab:active { opacity: 0.85; }
 
 .toast {
