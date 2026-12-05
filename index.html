@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cement Order">
+  <title>Cement Order</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Cement Order</h1>
+    <span class="sync" id="syncStatus"></span>
+  </header>
+
+  <div class="toast" id="toast">Order saved</div>
+
+  <section class="products" id="products"></section>
+
+  <div class="fabs">
+    <button class="fab" id="addEmpBtn">+ Employee</button>
+    <button class="fab primary" id="syncBtn">Sync</button>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Employee picker modal -->
+  <div class="modal" id="empModal">
+    <div class="modal-card">
+      <header class="modal-head">
+        <h2>Select Employee</h2>
+        <button class="close" id="closeEmp">✕</button>
+      </header>
+      <div class="modal-body" id="empList"></div>
+      <div class="modal-foot">
+        <input type="text" id="newEmp" placeholder="New employee name">
+        <button class="btn" id="saveEmpBtn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product detail modal -->
+  <div class="modal" id="prodModal">
+    <div class="modal-card">
+      <header class="modal-head">
+        <h2 id="prodName">Product</h2>
+        <button class="close" id="closeProd">✕</button>
+      </header>
+      <div class="modal-body">
+        <img id="prodImg" class="prod-img" alt="">
+        <p class="prod-desc" id="prodDesc"></p>
+        <label class="field">
+          <span>Employee</span>
+          <select id="orderEmp"></select>
+        </label>
+        <label class="field">
+          <span>Quantity (bags)</span>
+          <input type="number" id="orderQty" min="1" value="1">
+        </label>
+        <label class="field">
+          <span>Notes (optional)</span>
+          <textarea id="orderNote" rows="2" placeholder="e.g. site delivery"></textarea>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn secondary" id="cancelOrder">Cancel</button>
+        <button class="btn primary" id="placeOrder">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
