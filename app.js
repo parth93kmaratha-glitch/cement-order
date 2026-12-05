@@ -8,7 +8,7 @@ const PRODUCTS = [
   { id: "7", name: "Jyoti Keshav Cement", image: "https://via.placeholder.com/300x200/6366f1/ffffff?text=Jyoti+Keshav", desc: "Regional cement for construction" },
 ];
 
-const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyGJ1QrTFi5hYH7YiWqeheqKf0HZFtw6jcr9LKOTH8eOO6GKS-ah2E2UDnUJ8wsZ6w/exec";
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxt6HKO7CtatxeyKbWitiIcrh_1RMeEcFtX8_Ta9993OYbRdOnegZA881xcriSKrV53/exec";
 
 let employees = JSON.parse(localStorage.getItem("cement_employees") || "[]");
 let orders = JSON.parse(localStorage.getItem("cement_orders") || "[]");
